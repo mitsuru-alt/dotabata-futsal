@@ -802,12 +802,14 @@ function aiAerial(p){
    buttons, and the side that mashed more bursts out with the ball. The clock never stops. */
 function tryBrawl(x,y,prob){
   if(!S||S.brawl||S.state!=='play'||S.t<(S.brawlCd||0)||S.clock<4) return false;
+  if(S.ball.owner&&S.ball.owner.hands) return false;   // a ball in the keeper's hands is safe: no brawl can pry it loose
   if(Math.random()>prob) return false;
   const near=t=>S.players.filter(q=>q.team===t&&q.role!=='GK'&&hyp(q.x-x,q.y-y)<10).length;
   if(near(S.teams[0])<2||near(S.teams[1])<2) return false;
   startBrawl(x,y); return true;
 }
 function startBrawl(x,y){
+  if(S.ball.owner&&S.ball.owner.hands) return;
   x=clamp(x,3.5,W-3.5); y=clamp(y,3,H-3);
   const mem=S.players.filter(q=>q.role!=='GK');
   S.brawl={x,y,t:0,dur:3.6,mash:[0,0],ai:[0,0],mem,pp:new Map(),fx:0};
@@ -2869,6 +2871,7 @@ layout();
 startDemo();
 show('scrTitle');
 requestAnimationFrame(frame);
-window.__dotabata={get S(){return S;},NET,G,step:dt=>step(dt),press,release,input,startMatch,beginPlay};
+window.__dotabata={get S(){return S;},NET,G,step:dt=>step(dt),press,release,input,startMatch,beginPlay,
+  /* internals for tests/ */ T:{take,doTackle,doSlide,startBrawl,tryBrawl,resetP,toX,bump:(...a)=>typeof bump==='function'?bump(...a):null}};
 })();
 </script>

@@ -36,6 +36,7 @@ npx cap sync           # www を Android / iOS プロジェクトへ反映
 npm run peer:local     # ローカル用の接続サーバー（:9000）
 ```
 
+- テスト: `python3 tests/gk_hold.py`（Python の Playwright が必要）。キーパーが手で持っているボールを、タックル・スライディング・体当たり・特殊技・乱闘のどれでも奪えないことを確認します。
 - ゲーム本体は `src/index.html` の1ファイル。`www/index.html` はビルドで生成されます。
 - ローカルテスト: `www` を配信して `index.html?peer=localhost:9000` で開くとローカル接続サーバーを使います。
 - `main` に push すると GitHub Actions が Web版（Pages）と Android APK（Releases の `test`）を自動で更新します。
